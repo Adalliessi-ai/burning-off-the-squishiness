@@ -1413,7 +1413,9 @@ const MOBILITY = {
     {name:'Suboccipital Ball Release',time:'90s',when:'Before bed — every night',type:'Release',
      cue:'Lie on your back. Place a lacrosse ball (or tennis ball) at the base of your skull, where skull meets neck. Let gravity press your head into it. NO rolling — just sustained pressure on the tight spots. Breathe slowly. This directly decompresses the muscles that accumulate your stress tension.'},
     {name:'Jaw Unclench Check',time:'Hourly',when:'Through the day — set reminders',type:'Reset',
-     cue:'Teeth apart. Tongue soft on the roof of your mouth. One long exhale. Shoulders drop away from ears. This interrupts the cortisol-tension loop before it compounds. Your jaw is the barometer — if it is clenched, your neck is next.'},
+     cue:'Teeth apart. Tongue soft on the roof of your mouth. One long exhale. Shoulders drop away from ears. This interrupts the cortisol-tension loop before it compounds. Your jaw is the barometer — if it is clenched, your neck is next. This is the keystone — teeth should only touch when you eat.'},
+    {name:'Masseter + Temporalis Release',time:'60s/side',when:'When the jaw is tight or after a clenchy day',type:'Release',
+     cue:'Find the thick muscle at the back corner of the jaw — clench and it pops out. Small firm circles with two fingers for 60s each side, then work up into the temple. Release, not stretch. The jaw muscles pull directly on the base of the skull, so unclenching them takes load straight off the neck. Teeth apart the whole time.'},
     {name:'Levator Scapulae Stretch',time:'30s/side',when:'Morning + evening',type:'Stretch',
      cue:'Sit tall. Turn head 45° toward armpit, look down into the pocket. Gentle hand on back of head for light overpressure. This is the exact muscle that makes you want to lift your chin and pop the shoulder. Stretch it directly instead.'},
     {name:'Upper Trap Release',time:'45s/side',when:'When shoulders creep up',type:'Release',
@@ -1433,11 +1435,13 @@ const MOBILITY = {
     {q:'Why do I want to lift my chin and pop my shoulder?',
      a:'When your upper traps and levator scapulae get tight from stress, they strain the muscles at the base of your skull. Lifting your chin decompresses them and the shoulder pop is the levator or AC joint releasing. The relief is real but temporary — you are treating the symptom, not the cause. The daily release work addresses the cause so the urge fades.'},
     {q:'Why is it worse right now?',
-     a:'Stress — particularly the money stress you mentioned — keeps your nervous system braced. Chronic cortisol makes you unconsciously hunch and clench, and the tension accumulates in exactly these muscles. This is not structural damage. It is a stress-tension pattern, which means it responds well to the release work plus managing the stress load.'},
+     a:'Stress keeps your nervous system braced. Chronic cortisol makes you unconsciously hunch and clench, and the tension accumulates in exactly these muscles. This is not structural damage. It is a stress-tension pattern, which means it responds well to the release work plus managing the stress load and protecting your sleep.'},
     {q:'What actually fixes it?',
      a:'Three things together: (1) Daily suboccipital and trap release to discharge accumulated tension. (2) The corrective activation in your warm-ups to retrain proper neck position. (3) Magnesium glycinate 400mg before bed to reduce the physical cortisol effect on the muscles and improve sleep. Consistency over weeks, not one big session.'},
     {q:'Should I keep cracking my neck?',
      a:'The relief is real but frequent self-manipulation can make the joints looser over time and reinforce the cycle. Replace the crack with the suboccipital ball release — it gives similar relief without the downside. When you feel the urge, do the ball release or a levator stretch instead.'},
+    {q:'Should I get a night guard?',
+     a:'Yes — you are grinding in your sleep, and that does two things: it wears your teeth down over time, and it means you wake up with the jaw and neck already tight before the day has started. A dentist-fitted guard is best; a boil-and-bite one from the chemist tonight is a cheap buffer until then. The guard protects the teeth; the daytime jaw work and magnesium reduce the grinding itself.'},
     {q:'\ud83c\udd95 Why is there suddenly less stretching in this program?',
      a:'Because the evidence moved. A 2024 randomised trial ran full-range resistance training against static stretching for eight weeks and found resistance training matched it for flexibility \u2014 6.6cm versus 6.1cm on sit-and-reach \u2014 while also adding strength at the end range that stretching did not produce. Passive stretching borrows range you cannot control. Loaded full-range work builds range you own. That is why your mobility work is now mostly weighted.'},
     {q:'\ud83c\udd95 What actually works for chronic neck tension',
@@ -2115,6 +2119,17 @@ function renderMobility(){
       <div class="ex-body" id="mob-sl${i}"><div class="ex-cue">${item.cue}</div></div>
     </div>`;
   });
+  html += '<div class="section-label">\u26a0\ufe0f Left Lat \u2014 New (6 Dec)</div>';
+  html += '<div style="margin:0 16px 8px;padding:10px 14px;background:rgba(245,195,63,.12);border:1px solid rgba(245,195,63,.30);border-radius:16px;font-size:12.5px;color:var(--yellow)">Sharp, pinching pull on pulldowns. Better warm, worse cold. Getting it assessed \u2014 until then, modify, do not stop. Sharp pain is a stop sign; tight-but-warming-up is fine.</div>';
+  [
+    {q:'What is likely going on',a:'Most likely an irritation of the lat/teres where it inserts near the top of the arm, aggravated by the fully-stretched top of the pulldown \u2014 sitting on top of your known scapular control and left-side rib asymmetry. "Better when warm, sharp when cold and stretched" is tendon/muscle irritation behaviour, not a structural tear. Not a diagnosis \u2014 that is what the assessment is for \u2014 but it is the pattern that fits.'},
+    {q:'What to change on pull days',a:'1) Swap wide or overhead pulldowns for neutral- or close-grip, and stop a few degrees short of the full overhead stretch. 2) Or use a chest-supported row, which keeps the lat out of the painful stretched range. 3) Warm it specifically first \u2014 band pull-aparts, scap pulldowns, light high-rep lat work \u2014 since it is better warm, earn that before loading. 4) Keep it moving below the sharp threshold; tendons want load, just not sharp load.'},
+    {q:'Red flags \u2014 get seen fast',a:'Numbness, tingling or weakness down the arm. Night pain unrelated to position. It stops warming up, or sharply worsens. Any pop followed by weakness. None of those = manageable while you wait for the assessment. Any of them = stop pulling and get it looked at sooner.'},
+    {q:'Could it be coming from my neck or ribs?',a:'Possibly \u2014 and it would share a root with your other patterns. Your rib stacking and left/right asymmetry can refer a sharp catch into this area on overhead reach. Ask whoever assesses it to screen the cervical spine and ribs as a referral source, not just the shoulder itself.'},
+  ].forEach((item,i)=>{
+    html += `<div class="ex-card"><div class="ex-head" onclick="toggleMob('ll${i}')"><div class="ex-name" style="font-size:14px">${item.q}</div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--text3)" stroke-width="2" style="flex-shrink:0;margin-left:8px"><path d="M6 9l6 6 6-6"/></svg></div><div class="ex-body" id="mob-ll${i}"><div class="ex-cue">${item.a}</div></div></div>`;
+  });
+
   _flush(); _g = 'mobility';
   html += '<div class="section-label">\ud83e\uddf1 Loaded Mobility \u2014 Range You Own</div>';
   html += '<div style="margin:0 16px 8px;padding:10px 14px;background:rgba(111,168,255,.10);border:1px solid rgba(111,168,255,.30);border-radius:16px;font-size:12.5px;color:#6FA8FF">Full-range loaded work matches static stretching for flexibility AND builds strength at end range. Passive stretching borrows range. This owns it.</div>';
