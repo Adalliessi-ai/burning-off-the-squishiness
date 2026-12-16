@@ -993,7 +993,7 @@ const WORKOUTS = {
       {name:'Deep DB Pullover \u2014 loaded mobility',sets:'2\u00d712',rpe:'6-7',rest:'60s',cue:'LOADED MOBILITY. Lie across a bench, light-moderate DB, reach back as far as the shoulder comfortably allows, slow. Opens overhead range through the lats and thoracic UNDER LOAD, which beats stretching it \u2014 you gain the range and the strength to own it.',swap:'Cable pullover, kneeling'},
       {name:'Incline DB Press',sets:'4\u00d78-10',rpe:'8-9',rest:'2 min',cue:'PRIMARY. 30\u00b0, go DEEP \u2014 the stretch at the bottom is where growth lives. Neutral grip, ribs down, 3s negative. Last set to within 1 rep of failure.',swap:'Incline barbell'},
       {name:'Flat DB Press or Spoto',sets:'3\u00d710-12',rpe:'8',rest:'90s',cue:'Second chest angle. If Spoto: bar 2cm off chest, never touch if ribs flare. Jaw check before each set.',swap:'Machine chest press',gate:true},
-      {name:'Seated DB Shoulder Press',sets:'4\u00d78-10',rpe:'8',rest:'90s',cue:'SHOULDERS. Neutral grip, exhale up, no excessive arch. Front and side delts \u2014 this is the width you want in a singlet.',swap:'Landmine press if overhead loads the neck'},
+      {name:'Landmine Press',sets:'4\u00d78-10/side',rpe:'8',rest:'90s',cue:'SHOULDERS \u2014 overhead barbell/DB press is OUT while the left shoulder settles. The landmine\u2019s angled path gives you front-delt pressing without the painful overhead position. Ribs down, let the blade rotate up with the arm. Your width comes from the lateral raises below, not from pressing.',swap:'Incline DB press if no landmine'},
       {name:'Cable Crossover \u2014 DROP SET last set',sets:'3\u00d712-15 (last = drop)',rpe:'9-10',rest:'60s',cue:'Cross PAST the midline, 1s squeeze. LAST SET: run to failure, drop the weight ~30%, straight back to failure, drop again, failure. Three drops, no rest. Huge metabolic hit on a muscle you cannot easily overload in a deficit.',swap:'Pec deck with the same drop'},
       {name:'Lateral Raise \u2014 myo-rep',sets:'3\u00d712 + 3 myo',rpe:'9-10',rest:'15s myo',cue:'12 reps \u2192 15s \u2192 4 reps \u00d7 3. Stop at 80\u00b0, no trap takeover. Side delts are the single best muscle for looking leaner \u2014 they widen the shoulder and narrow the waist by comparison.',swap:'Cable lateral raise'},
       {name:'Overhead Tricep Extension',sets:'3\u00d712',rpe:'9',rest:'60s + ski',cue:'ARMS. Full stretch overhead, elbows in. Long head is two-thirds of arm mass.',swap:'Rope pressdown'},
@@ -1071,7 +1071,7 @@ const WORKOUTS = {
       {name:'Front Squat or Hack Squat',sets:'4\u00d76-8',rpe:'8',rest:'2 min',cue:'Main leg lift. Upright torso, ribs down, full depth.',swap:'Leg press'},
       {name:'Incline DB Press',sets:'4\u00d78-10',rpe:'8-9',rest:'90s',cue:'Deep, 30\u00b0, 3s negative. Chest priority.',swap:'Machine chest press'},
       {name:'Chest-Supported Row',sets:'4\u00d710',rpe:'8',rest:'90s',cue:'SCAPULA SAFE. Elbow to hip, no shrug. Heavy.',swap:'Neutral-grip pulldown'},
-      {name:'Seated DB Shoulder Press',sets:'3\u00d710',rpe:'8',rest:'75s + ski',cue:'Shoulders. Neutral grip, exhale up.',swap:'Landmine press'},
+      {name:'Landmine Press',sets:'3\u00d710/side',rpe:'8',rest:'75s + ski',cue:'Shoulders \u2014 no overhead pressing while the left shoulder settles. Angled landmine path, ribs down. Width is the laterals, not the press.',swap:'Incline DB press'},
       {name:'Leg Extension + Lateral Raise',sets:'3\u00d715 each',rpe:'9',rest:'60s',cue:'Superset. Quad sweep then side delts \u2014 the two muscles that most change how you look. Chase the burn on both.',swap:'Leg press high rep + cable lateral'},
       {name:'HSR Calf \u2014 straight + bent',sets:'3\u00d710 each',rpe:'8',rest:'60s',cue:'ACHILLES. Both positions, 3s up 3s down.',swap:'Leg press calf raise'},
       makeRunEx({sledName:'SLED FINISHER \u2014 Push + Pull',sledSets:'8\u00d720m'}),
@@ -2119,6 +2119,17 @@ function renderMobility(){
       <div class="ex-body" id="mob-sl${i}"><div class="ex-cue">${item.cue}</div></div>
     </div>`;
   });
+  html += '<div class="section-label">\u26a0\ufe0f Left Shoulder \u2014 New (17 Dec)</div>';
+  html += '<div style="margin:0 16px 8px;padding:10px 14px;background:rgba(245,195,63,.12);border:1px solid rgba(245,195,63,.30);border-radius:16px;font-size:12.5px;color:var(--yellow)">Pain on overhead pressing, left side \u2014 same side as the lat. Overhead barbell/DB press is OUT until it is assessed. You do not need it to build delts.</div>';
+  [
+    {q:'What is likely going on',a:'Left shoulder pain on overhead pressing, on the same side as the lat pinch. The two are probably linked \u2014 one left-side pattern (scapular control + rib asymmetry) and overhead pressing jams a shoulder that is not tracking well at the top. Not a diagnosis; that is what the assessment is for. But pressing into pain will keep it there.'},
+    {q:'What to change \u2014 and still grow delts',a:'1) Overhead barbell/DB press OUT. Replace with landmine press (angled path, no painful overhead) and incline press for any front-delt pressing. 2) Build width with lateral raises \u2014 they need zero overhead pressing, so they dodge the injury entirely. 3-4\u00d7/week, 12-20 reps, close to failure. 3) Face pulls / rear-delt flye for the 3D look and shoulder health. 4) Warm up with band pull-aparts and scap work before any pressing.'},
+    {q:'Red flags \u2014 get seen fast',a:'Pain, numbness or tingling down the arm. Night pain. Weakness pressing or lifting the arm. A catching, clicking or feeling the shoulder might slip. Any of those = stop pressing and get it looked at sooner.'},
+    {q:'Book the assessment',a:'You now have two left-side issues \u2014 shoulder and lat \u2014 both limiting the exact muscles you want to grow. One appointment that screens the shoulder, the lat, the scapula and the ribs together is the highest-value thing you can do for the shoulder/chest goal. Stop training around a question mark.'},
+  ].forEach((item,i)=>{
+    html += `<div class="ex-card"><div class="ex-head" onclick="toggleMob('ls${i}')"><div class="ex-name" style="font-size:14px">${item.q}</div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--text3)" stroke-width="2" style="flex-shrink:0;margin-left:8px"><path d="M6 9l6 6 6-6"/></svg></div><div class="ex-body" id="mob-ls${i}"><div class="ex-cue">${item.a}</div></div></div>`;
+  });
+
   html += '<div class="section-label">\u26a0\ufe0f Left Lat \u2014 New (6 Dec)</div>';
   html += '<div style="margin:0 16px 8px;padding:10px 14px;background:rgba(245,195,63,.12);border:1px solid rgba(245,195,63,.30);border-radius:16px;font-size:12.5px;color:var(--yellow)">Sharp, pinching pull on pulldowns. Better warm, worse cold. Getting it assessed \u2014 until then, modify, do not stop. Sharp pain is a stop sign; tight-but-warming-up is fine.</div>';
   [
