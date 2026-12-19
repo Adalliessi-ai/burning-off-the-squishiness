@@ -656,6 +656,7 @@ button,input{font-family:inherit;}
   <div class="lock-title">Burning off the squishiness 🔥</div>
   <div class="lock-sub" id="lock-sub">Enter your PIN to continue</div>
   <div style="font-size:11px;color:var(--text3);margin-top:10px;cursor:pointer" onclick="resetPin()">Forgot it? Reset</div>
+  <div id="app-ver" style="font-size:10px;color:var(--text3);margin-top:24px;letter-spacing:.5px;opacity:.8"></div>
   <div class="pin-dots" id="pin-dots">
     <div class="pin-dot" id="pd0"></div>
     <div class="pin-dot" id="pd1"></div>
@@ -1129,6 +1130,22 @@ const WORKOUTS = {
       {name:'Neck + Jaw Release',sets:'5 min',rpe:'Easy',rest:'\u2014',cue:'Suboccipital ball release 90s lying on your back. Levator scapulae stretch each side. Jaw unclench.'},
       {name:'Scapula Daily Work',sets:'2\u00d712 each',rpe:'Easy',rest:'\u2014',cue:'Push-up plus and serratus punch. Five minutes, every day, gym or no gym.'},
     ]},
+  'cond_emom': {
+    title:'Engine EMOM \u2014 24 min', sub:'Mixed stations \u00b7 self-pacing', type:'cond', phase:'FEB',
+    note:'A fresh engine session for when the Saturday format is stale or you only have half an hour. Every minute you start a station; finish the work, rest whatever is left of the minute \u2014 push harder, earn more rest, but keep it repeatable to the last round. 24 minutes and out.',
+    exercises:[
+      {name:'ISO Calf Holds + easy build',sets:'3\u00d745s + 4 min',rpe:'Easy',rest:'\u2014',cue:'Calf holds first, always. Then 4 min easy bike or row, building to a couple of 10s pickups.'},
+      {name:'EMOM \u2014 6 rounds of 4 min',sets:'24 min',rpe:'7-8',rest:'the rest of each minute',cue:'Min 1: Row 15 cal (or Ski). Min 2: KB swings \u00d715. Min 3: Burpees \u00d710. Min 4: rest. Repeat \u00d76. Pick loads so each piece takes ~40s, leaving ~15-20s rest. One repeatable gear \u2014 round 6 should look like round 1. Scale reps down if you are not finishing with rest.',swap:'Bike cals \u00b7 goblet squats \u00b7 mountain climbers \u2014 step-ups instead of burpees if the Achilles is talking'},
+      {name:'Bike Flush',sets:'5 min',rpe:'Easy',rest:'\u2014',cue:'Easy spin to bring the system down.'},
+    ]},
+  'cond_hyrox': {
+    title:'Hyrox Mini \u2014 25 min', sub:'Compromised running \u00b7 race-specific', type:'cond', phase:'FEB',
+    note:'The actual Hyrox skill: moving under fatigue. Alternates a cardio piece with a strength station so you practise running or rowing on tired legs. Pacing practice, not a sprint \u2014 one gear you can hold for all five rounds.',
+    exercises:[
+      {name:'ISO Calf Holds + easy build',sets:'3\u00d745s + 4 min',rpe:'Easy',rest:'\u2014',cue:'Calf holds, then 4 min easy build.'},
+      {name:'5 ROUNDS \u2014 ~4 min each',sets:'5 rounds',rpe:'7',rest:'flow, minimal',cue:'Each round: 300 m row (or 1 min run @7/10) \u2192 10 walking lunges \u2192 10 sled pushes or KB swings. Steady and repeatable, not a race. RUN ONLY if the Achilles is quiet \u2014 \u22643/10 and settles by next morning \u2014 otherwise row every round.',swap:'Ski for row \u00b7 step-ups for lunges \u00b7 goblet squats if no sled'},
+      {name:'Cool-down',sets:'3-5 min',rpe:'Easy',rest:'\u2014',cue:'Easy spin or walk, nasal breathing if you can.'},
+    ]},
 };
 
 
@@ -1562,6 +1579,7 @@ function unlock(){
 }
 
 // ── APP INIT ──────────────────────────────────────────────────────────────────
+const APP_VERSION = 'v12 \u00b7 20 Dec 2026';
 function initApp(){
   // Let today's plan decide. updateTodayCard fills S.todayKey and,
   // on a first open, S.sessionKey with it.
@@ -1626,6 +1644,8 @@ function getSessionTabs(){
     {key:'engine_sat',label:'\ud83d\udd25 Sat Engine'},
     {key:'cond_zone2',label:'Zone 2'},
     {key:'cond_ski_row',label:'Threshold'},
+    {key:'cond_emom',label:'EMOM 24'},
+    {key:'cond_hyrox',label:'Hyrox Mini'},
     {key:'cond_yoga',label:'Recovery'},
     {key:'intensity_rules',label:'Intensity Rules'},
   ];
@@ -3032,6 +3052,7 @@ if('serviceWorker' in navigator){
     navigator.serviceWorker.register('sw.js').catch(e=>console.warn('SW failed',e));
   });
 }
+try{var _av=document.getElementById('app-ver');if(_av)_av.textContent=APP_VERSION;}catch(e){}
 </script>
 </body>
 </html>
